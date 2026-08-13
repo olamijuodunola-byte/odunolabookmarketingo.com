@@ -1,0 +1,2896 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width initial-scale=1.0" />
+  <meta name="description" content="Odunola Book Marketing helps authors edit design format publish and market books through a professional email documented process." />
+  <meta name="theme-color" content="#07111f" />
+  <meta property="og:title" content="Odunola Book Marketing" />
+  <meta property="og:description" content="Professional book publishing and marketing support for authors." />
+  <meta property="og:image" content="odunolabookingmarketing.jpg" />
+  <meta property="og:type" content="website" />
+
+  <title>Odunola Book Marketing | Publish With Confidence</title>
+
+  <link rel="preload" as="image" href="odunolabookingmarketing.jpg" />
+  <link rel="preload" as="image" href="odunolabookingmarketing.jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --navy: #07111f;
+      --navy-two: #0d1b2f;
+      --ink: #122033;
+      --muted: #64748b;
+      --cream: #fff8ea;
+      --paper: #fffcf4;
+      --white: #ffffff;
+      --gold: #d7a84f;
+      --gold-light: #f3d795;
+      --purple: #6c3df4;
+      --blue: #2d8cff;
+      --green: #10b981;
+      --danger: #ef4444;
+      --line: rgba(255 255 255 / 0.14);
+      --shadow: 0 30px 80px rgba(3 7 18 / 0.30);
+      --radius: 28px;
+      --radius-sm: 18px;
+      --max: 1180px;
+      --header-height: 82px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", system-ui, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(108 61 244 / 0.18), transparent 34rem),
+        radial-gradient(circle at top right, rgba(215 168 79 / 0.22), transparent 28rem),
+        linear-gradient(180deg, #07111f 0%, #0b1728 36%, #fff8ea 36%, #fff8ea 100%);
+      color: var(--ink);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    body.no-scroll {
+      overflow: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    ::selection {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    .container {
+      width: min(var(--max), calc(100% - 38px));
+      margin: 0 auto;
+    }
+
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--purple), var(--blue));
+      z-index: 9999;
+      box-shadow: 0 0 22px rgba(215 168 79 / 0.65);
+    }
+
+    .preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(215 168 79 / 0.20), transparent 22rem),
+        linear-gradient(135deg, #050b15, #101d33);
+      display: grid;
+      place-items: center;
+      transition: opacity 0.7s ease, visibility 0.7s ease;
+    }
+
+    .preloader.loaded {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-box {
+      text-align: center;
+      color: var(--cream);
+    }
+
+    .book-loader {
+      width: 92px;
+      height: 72px;
+      margin: 0 auto 24px;
+      position: relative;
+      perspective: 700px;
+    }
+
+    .book-loader::before,
+    .book-loader::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 44px;
+      height: 72px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      border-radius: 8px 3px 3px 8px;
+      box-shadow: 0 18px 45px rgba(0 0 0 / 0.28);
+    }
+
+    .book-loader::before {
+      left: 4px;
+      transform-origin: right center;
+      animation: pageLeft 1.25s ease-in-out infinite;
+    }
+
+    .book-loader::after {
+      right: 4px;
+      transform-origin: left center;
+      animation: pageRight 1.25s ease-in-out infinite;
+    }
+
+    .loader-box strong {
+      display: block;
+      font-family: "Playfair Display", serif;
+      font-size: 1.7rem;
+      letter-spacing: 0.02em;
+      margin-bottom: 6px;
+    }
+
+    .loader-box span {
+      color: rgba(255 248 234 / 0.78);
+      font-size: 0.94rem;
+    }
+
+    @keyframes pageLeft {
+      0%, 100% { transform: rotateY(0deg); }
+      50% { transform: rotateY(28deg); }
+    }
+
+    @keyframes pageRight {
+      0%, 100% { transform: rotateY(0deg); }
+      50% { transform: rotateY(-28deg); }
+    }
+
+    .site-header {
+      height: var(--header-height);
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 9000;
+      display: flex;
+      align-items: center;
+      transition: background 0.28s ease, border-color 0.28s ease, transform 0.28s ease;
+      border-bottom: 1px solid rgba(255 255 255 / 0.10);
+    }
+
+    .site-header.scrolled {
+      background: rgba(7 17 31 / 0.88);
+      backdrop-filter: blur(18px);
+      border-color: rgba(215 168 79 / 0.20);
+      box-shadow: 0 18px 45px rgba(2 6 23 / 0.30);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--white);
+      min-width: max-content;
+    }
+
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background:
+        linear-gradient(135deg, rgba(215 168 79 / 0.95), rgba(243 215 149 / 0.70)),
+        linear-gradient(135deg, var(--gold), var(--purple));
+      display: grid;
+      place-items: center;
+      color: #07111f;
+      font-weight: 900;
+      box-shadow: 0 16px 38px rgba(215 168 79 / 0.32);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      inset: -50%;
+      background: linear-gradient(90deg, transparent, rgba(255 255 255 / 0.62), transparent);
+      transform: rotate(35deg) translateX(-120%);
+      animation: shine 4.8s ease-in-out infinite;
+    }
+
+    @keyframes shine {
+      0%, 55% { transform: rotate(35deg) translateX(-120%); }
+      75%, 100% { transform: rotate(35deg) translateX(120%); }
+    }
+
+    .brand-text {
+      line-height: 1.05;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+    }
+
+    .brand-text small {
+      display: block;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: rgba(255 248 234 / 0.70);
+      text-transform: uppercase;
+      font-size: 0.67rem;
+      margin-top: 4px;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px;
+      border: 1px solid rgba(255 255 255 / 0.10);
+      border-radius: 999px;
+      background: rgba(255 255 255 / 0.06);
+      backdrop-filter: blur(16px);
+    }
+
+    .main-nav a {
+      color: rgba(255 255 255 / 0.78);
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 10px 13px;
+      border-radius: 999px;
+      transition: color 0.25s ease, background 0.25s ease;
+    }
+
+    .main-nav a:hover,
+    .main-nav a.active {
+      color: var(--navy);
+      background: var(--gold-light);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 14px 20px;
+      border-radius: 999px;
+      font-weight: 800;
+      border: 0;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+      position: relative;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255 255 255 / 0.28), transparent);
+      transform: translateX(-120%);
+      transition: transform 0.65s ease;
+    }
+
+    .btn:hover::before {
+      transform: translateX(120%);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #09111f;
+      box-shadow: 0 18px 45px rgba(215 168 79 / 0.27);
+    }
+
+    .btn-secondary {
+      color: var(--white);
+      border: 1px solid rgba(255 255 255 / 0.16);
+      background: rgba(255 255 255 / 0.08);
+      backdrop-filter: blur(16px);
+    }
+
+    .btn-dark {
+      background: var(--navy);
+      color: var(--white);
+      box-shadow: 0 18px 45px rgba(7 17 31 / 0.22);
+    }
+
+    .menu-toggle {
+      width: 50px;
+      height: 50px;
+      border-radius: 16px;
+      border: 1px solid rgba(255 255 255 / 0.14);
+      background: rgba(255 255 255 / 0.08);
+      display: none;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .menu-toggle span {
+      width: 22px;
+      height: 2px;
+      background: var(--white);
+      position: relative;
+      transition: transform 0.25s ease;
+    }
+
+    .menu-toggle span::before,
+    .menu-toggle span::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      width: 22px;
+      height: 2px;
+      background: var(--white);
+      transition: transform 0.25s ease, top 0.25s ease;
+    }
+
+    .menu-toggle span::before {
+      top: -7px;
+    }
+
+    .menu-toggle span::after {
+      top: 7px;
+    }
+
+    .menu-open .menu-toggle span {
+      transform: rotate(45deg);
+    }
+
+    .menu-open .menu-toggle span::before {
+      top: 0;
+      transform: rotate(90deg);
+    }
+
+    .menu-open .menu-toggle span::after {
+      top: 0;
+      transform: rotate(90deg);
+    }
+
+    section {
+      position: relative;
+    }
+
+    .hero {
+      min-height: 100vh;
+      padding: 148px 0 92px;
+      color: var(--white);
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(7 17 31 / 0.86), rgba(7 17 31 / 0.54)),
+        url("odunolabookingmarketing.jpg") center / cover no-repeat;
+      opacity: 0.22;
+      transform: scale(1.04);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 22% 26%, rgba(215 168 79 / 0.23), transparent 18rem),
+        radial-gradient(circle at 85% 10%, rgba(108 61 244 / 0.28), transparent 22rem),
+        linear-gradient(180deg, transparent 70%, #0b1728 100%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 52px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--gold-light);
+      background: rgba(215 168 79 / 0.10);
+      border: 1px solid rgba(215 168 79 / 0.28);
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-size: 0.82rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 7px rgba(215 168 79 / 0.15);
+    }
+
+    .hero h1 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(3rem, 7vw, 6.65rem);
+      line-height: 0.93;
+      letter-spacing: -0.07em;
+      max-width: 850px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 span {
+      color: var(--gold-light);
+    }
+
+    .lead {
+      color: rgba(255 255 255 / 0.79);
+      font-size: clamp(1.05rem, 2vw, 1.26rem);
+      max-width: 720px;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .email-strip {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      padding: 11px 14px;
+      border-radius: 999px;
+      background: rgba(255 255 255 / 0.07);
+      border: 1px solid rgba(255 255 255 / 0.14);
+      backdrop-filter: blur(12px);
+      color: rgba(255 255 255 / 0.82);
+      font-weight: 700;
+    }
+
+    .email-strip strong {
+      color: var(--gold-light);
+    }
+
+    .trust-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 32px;
+      max-width: 860px;
+    }
+
+    .trust-pill {
+      border: 1px solid rgba(255 255 255 / 0.12);
+      background: rgba(255 255 255 / 0.06);
+      border-radius: 18px;
+      padding: 14px;
+      backdrop-filter: blur(14px);
+    }
+
+    .trust-pill b {
+      display: block;
+      color: var(--gold-light);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+
+    .trust-pill span {
+      font-size: 0.87rem;
+      color: rgba(255 255 255 / 0.74);
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 620px;
+    }
+
+    .hero-card {
+      position: absolute;
+      border: 1px solid rgba(255 255 255 / 0.16);
+      background: rgba(255 255 255 / 0.09);
+      backdrop-filter: blur(20px);
+      border-radius: 32px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .image-card {
+      top: 40px;
+      right: 10px;
+      width: min(420px, 92%);
+      padding: 14px;
+      transform: rotate(2deg);
+    }
+
+    .image-card img {
+      height: 430px;
+      width: 100%;
+      object-fit: cover;
+      border-radius: 24px;
+      filter: saturate(1.04) contrast(1.04);
+    }
+
+    .image-card.image-missing {
+      min-height: 430px;
+      display: grid;
+      place-items: center;
+      color: var(--gold-light);
+      text-align: center;
+      padding: 30px;
+    }
+
+    .image-card.image-missing::after {
+      content: "Add odunolabookingmarketing.jpg in this folder";
+      font-weight: 900;
+    }
+
+    .expert-card {
+      left: 0;
+      bottom: 40px;
+      width: min(360px, 86%);
+      padding: 18px;
+      transform: rotate(-3deg);
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .expert-avatar {
+      width: 88px;
+      height: 88px;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 2px solid rgba(215 168 79 / 0.78);
+      flex: 0 0 auto;
+      background: linear-gradient(135deg, var(--gold), var(--purple));
+      display: grid;
+      place-items: center;
+    }
+
+    .expert-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .expert-avatar.image-missing::after {
+      content: "CEO";
+      color: var(--white);
+      font-weight: 900;
+      letter-spacing: 0.08em;
+    }
+
+    .expert-card h3 {
+      font-size: 1.05rem;
+      color: var(--white);
+      line-height: 1.25;
+      margin-bottom: 5px;
+    }
+
+    .expert-card p {
+      color: rgba(255 255 255 / 0.74);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .floating-badge {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 220px;
+      padding: 18px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(215 168 79 / 0.96), rgba(243 215 149 / 0.88));
+      color: var(--navy);
+      box-shadow: 0 30px 80px rgba(215 168 79 / 0.28);
+      animation: floaty 4.2s ease-in-out infinite;
+    }
+
+    .floating-badge strong {
+      display: block;
+      font-size: 1.55rem;
+      line-height: 1;
+      margin-bottom: 5px;
+    }
+
+    .floating-badge span {
+      font-size: 0.9rem;
+      font-weight: 800;
+      line-height: 1.35;
+      display: block;
+    }
+
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-16px); }
+    }
+
+    .section-pad {
+      padding: 108px 0;
+    }
+
+    .section-pad-sm {
+      padding: 76px 0;
+    }
+
+    .section-head {
+      max-width: 820px;
+      margin-bottom: 46px;
+    }
+
+    .section-head.center {
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+
+    .kicker {
+      color: var(--purple);
+      font-weight: 900;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      font-size: 0.82rem;
+      margin-bottom: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .kicker::before {
+      content: "";
+      width: 28px;
+      height: 2px;
+      background: var(--gold);
+      border-radius: 99px;
+    }
+
+    .section-head.center .kicker::after {
+      content: "";
+      width: 28px;
+      height: 2px;
+      background: var(--gold);
+      border-radius: 99px;
+    }
+
+    .section-title {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2.35rem, 5vw, 4.6rem);
+      line-height: 1;
+      letter-spacing: -0.06em;
+      color: var(--navy);
+      margin-bottom: 18px;
+    }
+
+    .section-title.light {
+      color: var(--white);
+    }
+
+    .section-text {
+      color: var(--muted);
+      font-size: 1.06rem;
+      max-width: 760px;
+    }
+
+    .section-text.light {
+      color: rgba(255 255 255 / 0.76);
+    }
+
+    .standards {
+      background: var(--paper);
+      border-radius: 42px 42px 0 0;
+      margin-top: -32px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .standard-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .standard-card,
+    .service-card,
+    .level-card,
+    .faq-card,
+    .contact-card,
+    .detail-card {
+      background: rgba(255 255 255 / 0.78);
+      border: 1px solid rgba(7 17 31 / 0.08);
+      border-radius: var(--radius);
+      box-shadow: 0 20px 60px rgba(15 23 42 / 0.08);
+      backdrop-filter: blur(16px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .standard-card {
+      padding: 26px;
+      min-height: 230px;
+    }
+
+    .standard-card::before,
+    .service-card::before,
+    .level-card::before,
+    .detail-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--gold), var(--purple), var(--blue));
+    }
+
+    .standard-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--navy), #182842);
+      color: var(--gold-light);
+      display: grid;
+      place-items: center;
+      font-size: 1.45rem;
+      margin-bottom: 22px;
+      box-shadow: 0 18px 40px rgba(7 17 31 / 0.18);
+    }
+
+    .standard-card h3,
+    .service-card h3,
+    .level-card h3,
+    .detail-card h3 {
+      color: var(--navy);
+      font-size: 1.22rem;
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    .standard-card p,
+    .service-card p,
+    .level-card p,
+    .detail-card p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .about-wrap {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 52px;
+      align-items: center;
+    }
+
+    .portrait-shell {
+      position: relative;
+    }
+
+    .portrait-frame {
+      border-radius: 36px;
+      padding: 14px;
+      background: linear-gradient(135deg, rgba(215 168 79 / 0.35), rgba(108 61 244 / 0.18));
+      border: 1px solid rgba(7 17 31 / 0.08);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .portrait-frame img {
+      width: 100%;
+      min-height: 560px;
+      max-height: 620px;
+      object-fit: cover;
+      border-radius: 26px;
+    }
+
+    .portrait-frame.image-missing {
+      min-height: 560px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: var(--navy);
+      font-weight: 900;
+      padding: 30px;
+    }
+
+    .portrait-frame.image-missing::after {
+      content: "Add odunolabookingmarketing.jpeg in this folder";
+    }
+
+    .signature-card {
+      position: absolute;
+      right: -10px;
+      bottom: 26px;
+      width: min(330px, 86%);
+      padding: 22px;
+      border-radius: 26px;
+      background: rgba(7 17 31 / 0.92);
+      color: var(--white);
+      border: 1px solid rgba(215 168 79 / 0.28);
+      box-shadow: 0 24px 64px rgba(7 17 31 / 0.28);
+    }
+
+    .signature-card strong {
+      color: var(--gold-light);
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .signature-card span {
+      color: rgba(255 255 255 / 0.73);
+      font-size: 0.92rem;
+    }
+
+    .rich-copy {
+      display: grid;
+      gap: 18px;
+    }
+
+    .rich-copy p {
+      color: var(--muted);
+      font-size: 1.04rem;
+    }
+
+    .quote-panel {
+      border-left: 4px solid var(--gold);
+      padding: 22px 24px;
+      border-radius: 0 24px 24px 0;
+      background: rgba(215 168 79 / 0.11);
+      color: var(--navy);
+      font-weight: 750;
+      margin-top: 8px;
+    }
+
+    .dark-section {
+      background:
+        radial-gradient(circle at top right, rgba(108 61 244 / 0.24), transparent 28rem),
+        radial-gradient(circle at bottom left, rgba(215 168 79 / 0.19), transparent 30rem),
+        linear-gradient(135deg, #07111f, #101d33);
+      color: var(--white);
+      overflow: hidden;
+    }
+
+    .challenge-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .challenge-card {
+      border: 1px solid rgba(255 255 255 / 0.12);
+      background: rgba(255 255 255 / 0.07);
+      border-radius: var(--radius);
+      padding: 30px;
+      backdrop-filter: blur(18px);
+    }
+
+    .challenge-card h3 {
+      color: var(--gold-light);
+      font-size: 1.35rem;
+      margin-bottom: 12px;
+    }
+
+    .challenge-card p {
+      color: rgba(255 255 255 / 0.73);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .service-card {
+      padding: 28px;
+      min-height: 320px;
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 32px 80px rgba(15 23 42 / 0.13);
+    }
+
+    .service-number {
+      font-family: "Playfair Display", serif;
+      color: rgba(7 17 31 / 0.10);
+      font-size: 4rem;
+      line-height: 1;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .service-list {
+      list-style: none;
+      display: grid;
+      gap: 9px;
+      margin-top: 18px;
+    }
+
+    .service-list li {
+      color: var(--muted);
+      font-size: 0.94rem;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .service-list li::before {
+      content: "✦";
+      color: var(--gold);
+      font-weight: 900;
+      margin-top: 1px;
+    }
+
+    .details-wrap {
+      margin-top: 34px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .detail-card {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 30px;
+      padding: 30px;
+      align-items: start;
+    }
+
+    .detail-label {
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 24px;
+      padding: 22px;
+      position: sticky;
+      top: 105px;
+    }
+
+    .detail-label span {
+      color: var(--gold-light);
+      font-weight: 900;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .detail-label h3 {
+      color: var(--white);
+      margin: 0;
+      font-family: "Playfair Display", serif;
+      font-size: 1.75rem;
+      letter-spacing: -0.04em;
+    }
+
+    .detail-body {
+      display: grid;
+      gap: 14px;
+    }
+
+    .detail-body p {
+      font-size: 1rem;
+    }
+
+    .process-line {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .process-card {
+      border: 1px solid rgba(255 255 255 / 0.12);
+      background: rgba(255 255 255 / 0.07);
+      border-radius: 26px;
+      padding: 22px;
+      min-height: 230px;
+      backdrop-filter: blur(16px);
+      position: relative;
+    }
+
+    .process-card b {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: var(--navy);
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+      box-shadow: 0 14px 34px rgba(215 168 79 / 0.24);
+    }
+
+    .process-card h3 {
+      color: var(--white);
+      margin-bottom: 10px;
+      font-size: 1.03rem;
+    }
+
+    .process-card p {
+      color: rgba(255 255 255 / 0.72);
+      font-size: 0.92rem;
+    }
+
+    .levels-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .level-card {
+      padding: 32px;
+      min-height: 520px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .level-card.featured {
+      background:
+        linear-gradient(180deg, rgba(7 17 31 / 0.97), rgba(14 28 50 / 0.97));
+      color: var(--white);
+      transform: translateY(-12px);
+      border-color: rgba(215 168 79 / 0.28);
+      box-shadow: 0 34px 90px rgba(7 17 31 / 0.22);
+    }
+
+    .level-card.featured h3,
+    .level-card.featured p {
+      color: var(--white);
+    }
+
+    .level-card.featured .level-tag {
+      background: rgba(215 168 79 / 0.14);
+      color: var(--gold-light);
+      border-color: rgba(215 168 79 / 0.30);
+    }
+
+    .level-tag {
+      display: inline-flex;
+      width: fit-content;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(108 61 244 / 0.08);
+      border: 1px solid rgba(108 61 244 / 0.12);
+      color: var(--purple);
+      font-size: 0.77rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .level-card h3 {
+      font-family: "Playfair Display", serif;
+      font-size: 2.1rem;
+      letter-spacing: -0.05em;
+      margin-bottom: 14px;
+    }
+
+    .level-features {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      margin: 24px 0 28px;
+    }
+
+    .level-features li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      color: inherit;
+      opacity: 0.85;
+      font-size: 0.96rem;
+    }
+
+    .level-features li::before {
+      content: "✓";
+      color: var(--green);
+      font-weight: 900;
+      margin-top: 1px;
+    }
+
+    .level-card .btn {
+      margin-top: auto;
+      width: 100%;
+    }
+
+    .email-standard {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 38px;
+      padding: 42px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: var(--shadow);
+    }
+
+    .email-standard::before {
+      content: "";
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: rgba(215 168 79 / 0.18);
+      right: -160px;
+      top: -170px;
+      filter: blur(2px);
+    }
+
+    .email-standard h2 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2rem, 4vw, 3.7rem);
+      line-height: 1;
+      letter-spacing: -0.06em;
+      margin-bottom: 16px;
+    }
+
+    .email-standard p {
+      color: rgba(255 255 255 / 0.76);
+      position: relative;
+      z-index: 2;
+    }
+
+    .email-points {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .email-point {
+      background: rgba(255 255 255 / 0.08);
+      border: 1px solid rgba(255 255 255 / 0.12);
+      border-radius: 20px;
+      padding: 18px;
+    }
+
+    .email-point strong {
+      color: var(--gold-light);
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .featured-authors {
+      background: linear-gradient(180deg, var(--paper), #ffffff);
+    }
+
+    .authors-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .author-card {
+      background: var(--white);
+      border: 1px solid rgba(7 17 31 / 0.08);
+      border-radius: 30px;
+      box-shadow: 0 20px 70px rgba(15 23 42 / 0.10);
+      overflow: hidden;
+      padding: 22px;
+      position: relative;
+    }
+
+    .author-top {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .author-photo-link {
+      flex: 0 0 auto;
+    }
+
+    .author-photo {
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--gold-light);
+      box-shadow: 0 14px 35px rgba(215 168 79 / 0.22);
+      transition: transform 0.25s ease;
+    }
+
+    .author-photo:hover {
+      transform: scale(1.05);
+    }
+
+    .author-card h3 {
+      line-height: 1.25;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .author-card small {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .book-link {
+      display: block;
+      border-radius: 24px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      background: #f1f5f9;
+      border: 1px solid rgba(7 17 31 / 0.08);
+    }
+
+    .book-image {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+
+    .book-link:hover .book-image {
+      transform: scale(1.06);
+    }
+
+    .author-card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+
+    .testimonial {
+      background: rgba(215 168 79 / 0.10);
+      border-left: 4px solid var(--gold);
+      border-radius: 0 18px 18px 0;
+      padding: 14px;
+      color: var(--ink);
+      font-weight: 650;
+      margin-bottom: 16px;
+    }
+
+    .amazon-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      justify-content: center;
+      min-height: 50px;
+      border-radius: 16px;
+      background: #111827;
+      color: var(--white);
+      font-weight: 900;
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .amazon-chip:hover {
+      transform: translateY(-3px);
+      background: #000000;
+    }
+
+    .amazon-logo {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 0.95;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+    }
+
+    .amazon-logo::after {
+      content: "";
+      width: 46px;
+      height: 10px;
+      border-bottom: 3px solid #f59e0b;
+      border-radius: 50%;
+      transform: translateY(-2px);
+    }
+
+    .empty-featured {
+      border: 1px solid rgba(7 17 31 / 0.08);
+      background:
+        radial-gradient(circle at top left, rgba(215 168 79 / 0.16), transparent 18rem),
+        linear-gradient(135deg, #ffffff, #fff8ea);
+      border-radius: 34px;
+      padding: 44px;
+      text-align: center;
+      box-shadow: 0 24px 75px rgba(15 23 42 / 0.08);
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    .empty-featured h3 {
+      font-family: "Playfair Display", serif;
+      font-size: 2.2rem;
+      color: var(--navy);
+      line-height: 1;
+      margin-bottom: 16px;
+      letter-spacing: -0.05em;
+    }
+
+    .empty-featured p {
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto 22px;
+    }
+
+    .proof-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .proof-badges span {
+      background: var(--navy);
+      color: var(--gold-light);
+      padding: 9px 12px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 0.8rem;
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .faq-card {
+      padding: 0;
+    }
+
+    details {
+      padding: 22px 24px;
+    }
+
+    summary {
+      cursor: pointer;
+      list-style: none;
+      font-weight: 900;
+      color: var(--navy);
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: center;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      content: "+";
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(108 61 244 / 0.10);
+      display: grid;
+      place-items: center;
+      color: var(--purple);
+      flex: 0 0 auto;
+      transition: transform 0.25s ease;
+    }
+
+    details[open] summary::after {
+      transform: rotate(45deg);
+    }
+
+    details p {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .contact-section {
+      background:
+        radial-gradient(circle at 20% 15%, rgba(215 168 79 / 0.23), transparent 22rem),
+        radial-gradient(circle at 85% 30%, rgba(108 61 244 / 0.20), transparent 26rem),
+        linear-gradient(135deg, #07111f, #101d33);
+      color: var(--white);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.82fr 1.18fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .contact-card {
+      padding: 32px;
+      background: rgba(255 255 255 / 0.08);
+      border-color: rgba(255 255 255 / 0.12);
+      color: var(--white);
+    }
+
+    .contact-card h3 {
+      font-family: "Playfair Display", serif;
+      font-size: 2rem;
+      line-height: 1;
+      margin-bottom: 14px;
+      color: var(--white);
+      letter-spacing: -0.05em;
+    }
+
+    .contact-card p {
+      color: rgba(255 255 255 / 0.74);
+      margin-bottom: 20px;
+    }
+
+    .contact-line {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      padding: 14px;
+      background: rgba(255 255 255 / 0.08);
+      border: 1px solid rgba(255 255 255 / 0.12);
+      border-radius: 18px;
+      margin-bottom: 12px;
+      word-break: break-word;
+    }
+
+    .contact-line strong {
+      color: var(--gold-light);
+    }
+
+    .mini-founder {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 24px;
+      padding: 16px;
+      border-radius: 22px;
+      background: rgba(255 255 255 / 0.08);
+      border: 1px solid rgba(255 255 255 / 0.12);
+    }
+
+    .mini-founder .expert-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 20px;
+    }
+
+    .mini-founder strong {
+      color: var(--white);
+      display: block;
+      line-height: 1.25;
+    }
+
+    .mini-founder span {
+      color: rgba(255 255 255 / 0.68);
+      font-size: 0.9rem;
+    }
+
+    .contact-form {
+      background: rgba(255 255 255 / 0.96);
+      color: var(--ink);
+      border-radius: 34px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255 255 255 / 0.22);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-field {
+      display: grid;
+      gap: 8px;
+    }
+
+    .form-field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.84rem;
+      font-weight: 900;
+      color: var(--navy);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid rgba(15 23 42 / 0.12);
+      background: #f8fafc;
+      border-radius: 16px;
+      padding: 14px 15px;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--purple);
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(108 61 244 / 0.12);
+    }
+
+    textarea {
+      min-height: 160px;
+      resize: vertical;
+    }
+
+    .form-note {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin: 16px 0 20px;
+    }
+
+    .form-status {
+      margin-top: 15px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      display: none;
+      font-weight: 800;
+    }
+
+    .form-status.success {
+      display: block;
+      background: rgba(16 185 129 / 0.12);
+      color: #047857;
+      border: 1px solid rgba(16 185 129 / 0.26);
+    }
+
+    .form-status.error {
+      display: block;
+      background: rgba(239 68 68 / 0.10);
+      color: #b91c1c;
+      border: 1px solid rgba(239 68 68 / 0.22);
+    }
+
+    footer {
+      background: #050b15;
+      color: rgba(255 255 255 / 0.72);
+      padding: 54px 0 30px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr 0.8fr 1fr;
+      gap: 28px;
+      margin-bottom: 32px;
+    }
+
+    .footer-grid h3,
+    .footer-grid h4 {
+      color: var(--white);
+      margin-bottom: 14px;
+    }
+
+    .footer-grid p,
+    .footer-grid a {
+      color: rgba(255 255 255 / 0.70);
+      font-size: 0.94rem;
+    }
+
+    .footer-list {
+      list-style: none;
+      display: grid;
+      gap: 9px;
+    }
+
+    .footer-list a:hover {
+      color: var(--gold-light);
+    }
+
+    .footer-bottom {
+      padding-top: 28px;
+      border-top: 1px solid rgba(255 255 255 / 0.10);
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+    }
+
+    .back-top {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      border: 0;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: var(--navy);
+      font-weight: 900;
+      box-shadow: 0 18px 45px rgba(7 17 31 / 0.22);
+      opacity: 0;
+      transform: translateY(18px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 8000;
+    }
+
+    .back-top.show {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(34px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .delay-1 { transition-delay: 0.08s; }
+    .delay-2 { transition-delay: 0.16s; }
+    .delay-3 { transition-delay: 0.24s; }
+    .delay-4 { transition-delay: 0.32s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @media (max-width: 1100px) {
+      .main-nav {
+        position: fixed;
+        top: var(--header-height);
+        left: 19px;
+        right: 19px;
+        display: grid;
+        border-radius: 24px;
+        padding: 14px;
+        background: rgba(7 17 31 / 0.96);
+        transform: translateY(-18px);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      .menu-open .main-nav {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+
+      .main-nav a {
+        padding: 13px 15px;
+      }
+
+      .menu-toggle {
+        display: grid;
+      }
+
+      .header-actions .btn {
+        display: none;
+      }
+
+      .hero-grid,
+      .about-wrap,
+      .contact-grid,
+      .email-standard {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-visual {
+        min-height: 520px;
+      }
+
+      .standard-grid,
+      .services-grid,
+      .levels-grid,
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .process-line {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .process-card:last-child {
+        grid-column: 1 / -1;
+      }
+
+      .detail-card {
+        grid-template-columns: 1fr;
+      }
+
+      .detail-label {
+        position: relative;
+        top: auto;
+      }
+    }
+
+    @media (max-width: 760px) {
+      :root {
+        --header-height: 76px;
+      }
+
+      .container {
+        width: min(100% - 26px, var(--max));
+      }
+
+      .brand-text {
+        font-size: 0.95rem;
+      }
+
+      .brand-mark {
+        width: 44px;
+        height: 44px;
+      }
+
+      .hero {
+        padding: 122px 0 70px;
+      }
+
+      .hero h1 {
+        font-size: clamp(2.85rem, 15vw, 4.1rem);
+      }
+
+      .hero-visual {
+        min-height: 480px;
+      }
+
+      .image-card {
+        width: 100%;
+        right: 0;
+      }
+
+      .image-card img {
+        height: 330px;
+      }
+
+      .expert-card {
+        width: 92%;
+      }
+
+      .floating-badge {
+        width: 190px;
+        bottom: -8px;
+      }
+
+      .trust-row,
+      .standard-grid,
+      .services-grid,
+      .levels-grid,
+      .challenge-grid,
+      .authors-grid,
+      .faq-grid,
+      .form-grid,
+      .footer-grid,
+      .email-points {
+        grid-template-columns: 1fr;
+      }
+
+      .process-line {
+        grid-template-columns: 1fr;
+      }
+
+      .section-pad {
+        padding: 78px 0;
+      }
+
+      .section-pad-sm {
+        padding: 58px 0;
+      }
+
+      .level-card.featured {
+        transform: none;
+      }
+
+      .email-standard {
+        padding: 28px;
+        border-radius: 28px;
+      }
+
+      .contact-form,
+      .contact-card {
+        padding: 24px;
+      }
+
+      .footer-bottom {
+        display: grid;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <div class="preloader" id="preloader">
+    <div class="loader-box">
+      <div class="book-loader" aria-hidden="true"></div>
+      <strong>Odunola Book Marketing</strong>
+      <span>Preparing your professional author experience</span>
+    </div>
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home" aria-label="Odunola Book Marketing home">
+        <span class="brand-mark">OBM</span>
+        <span class="brand-text">
+          Odunola Book Marketing
+          <small>Manuscript to market</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+        <a href="#home" class="active">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#support">Support Levels</a>
+        <a href="#featured">Featured Authors</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-primary" href="mailto:olamijuodunola@gmail.com?subject=New%20Book%20Project%20Request">Email Us</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="eyebrow">For serious authors</div>
+          <h1>Publish With Confidence. <span>Market With Impact.</span></h1>
+          <p class="lead">
+            Odunola Book Marketing helps authors turn manuscripts into professional books through editing cover design eBook formatting publishing support author branding and book marketing. Every project is handled by email so each decision each update and each delivery stays documented.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Start Your Project</a>
+            <a class="btn btn-secondary" href="#services">Explore Services</a>
+          </div>
+
+          <div class="email-strip">
+            Official project email
+            <strong>olamijuodunola@gmail.com</strong>
+          </div>
+
+          <div class="trust-row">
+            <div class="trust-pill">
+              <b>Email record</b>
+              <span>Every instruction and revision remains written.</span>
+            </div>
+            <div class="trust-pill">
+              <b>Author ownership</b>
+              <span>Your book remains your intellectual property.</span>
+            </div>
+            <div class="trust-pill">
+              <b>Professional files</b>
+              <span>Editing design and formatting prepared with care.</span>
+            </div>
+            <div class="trust-pill">
+              <b>Private quote</b>
+              <span>Project details are shared after you message us.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal delay-2" aria-label="Odunola Book Marketing visual presentation">
+          <div class="hero-card image-card">
+            <img src="odunolabookingmarketing.jpg" alt="Odunola Book Marketing publishing and marketing visual" onerror="this.onerror=null; this.style.display='none'; this.parentElement.classList.add('image-missing');" />
+          </div>
+
+          <div class="hero-card expert-card">
+            <div class="expert-avatar">
+              <img src="odunolabookingmarketing.jpeg" alt="Olamiju Odunola founder of Odunola Book Marketing" onerror="this.onerror=null; this.style.display='none'; this.parentElement.classList.add('image-missing');" />
+            </div>
+            <div>
+              <h3>Olamiju Odunola</h3>
+              <p>Founder CEO and publishing expert at Odunola Book Marketing.</p>
+            </div>
+          </div>
+
+          <div class="floating-badge">
+            <strong>Email First</strong>
+            <span>Clear project trail from manuscript to market</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="standards section-pad-sm">
+      <div class="container">
+        <div class="section-head center reveal">
+          <div class="kicker">Professional standard</div>
+          <h2 class="section-title">Built for authors who want more than basic publishing help.</h2>
+          <p class="section-text">
+            A book is not only a file. It is your story your message your reputation and your public product. The website is designed to show authors that Odunola Book Marketing treats the book as a serious professional asset.
+          </p>
+        </div>
+
+        <div class="standard-grid">
+          <article class="standard-card reveal delay-1">
+            <div class="standard-icon">✍</div>
+            <h3>Editorial care before exposure</h3>
+            <p>We help authors strengthen clarity structure grammar flow and consistency before the book reaches readers.</p>
+          </article>
+
+          <article class="standard-card reveal delay-2">
+            <div class="standard-icon">◎</div>
+            <h3>Genre aware visual direction</h3>
+            <p>Cover design is treated as a sales asset. The book should look credible beside competing titles in its category.</p>
+          </article>
+
+          <article class="standard-card reveal delay-3">
+            <div class="standard-icon">▣</div>
+            <h3>Clean digital presentation</h3>
+            <p>Formatting should make the reading experience smooth instead of distracting readers with broken spacing and layout issues.</p>
+          </article>
+
+          <article class="standard-card reveal delay-4">
+            <div class="standard-icon">↗</div>
+            <h3>Marketing with direction</h3>
+            <p>We help authors move away from random posting and toward a written plan based on audience positioning and visibility.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad" id="about">
+      <div class="container about-wrap">
+        <div class="portrait-shell reveal">
+          <div class="portrait-frame">
+            <img src="odunolabookingmarketing.jpeg" alt="Olamiju Odunola publishing expert" onerror="this.onerror=null; this.style.display='none'; this.parentElement.classList.add('image-missing');" />
+          </div>
+
+          <div class="signature-card">
+            <strong>Olamiju Odunola</strong>
+            <span>Founder CEO and book marketing specialist</span>
+          </div>
+        </div>
+
+        <div class="about-copy reveal delay-2">
+          <div class="section-head">
+            <div class="kicker">About the agency</div>
+            <h2 class="section-title">A full service publishing partner for authors who value quality and accountability.</h2>
+            <p class="section-text">
+              Odunola Book Marketing was created to help authors move from manuscript uncertainty to professional publishing confidence.
+            </p>
+          </div>
+
+          <div class="rich-copy">
+            <p>
+              Many authors spend months or years writing a book. When the manuscript is finished they suddenly face a different world. Editing standards become confusing. Cover design becomes a marketing decision. eBook formatting becomes technical. Amazon publishing requires correct files and strong metadata. Promotion requires positioning and consistency.
+            </p>
+
+            <p>
+              Odunola Book Marketing brings these stages into one professional process. The goal is not to rush a book online. The goal is to help the author create a polished reader ready product and support it with a practical plan.
+            </p>
+
+            <p>
+              Every project is managed by email. This method keeps instructions revisions recommendations and approvals in one written record. Authors can review every message at their own pace and always have a clear archive of the project.
+            </p>
+
+            <div class="quote-panel">
+              The mission is simple. Help authors publish with confidence and market with impact.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dark-section section-pad">
+      <div class="container">
+        <div class="section-head center reveal">
+          <div class="kicker">Author challenge</div>
+          <h2 class="section-title light">A finished manuscript still needs a professional path.</h2>
+          <p class="section-text light">
+            Publishing problems usually happen when authors treat editing design formatting and marketing as disconnected tasks. Odunola Book Marketing connects the stages so the final book feels consistent and market ready.
+          </p>
+        </div>
+
+        <div class="challenge-grid">
+          <article class="challenge-card reveal delay-1">
+            <h3>Where many authors get stuck</h3>
+            <p>
+              The manuscript is complete but the author does not know whether the writing is strong enough. The cover idea looks attractive but does not match reader expectations. The eBook file has layout issues. The Amazon page is weak. The marketing plan is unclear. The author publishes anyway and the book becomes difficult to discover.
+            </p>
+          </article>
+
+          <article class="challenge-card reveal delay-2">
+            <h3>How we solve the problem</h3>
+            <p>
+              We review the project as a full publishing journey. We look at the manuscript the visual presentation the digital reading experience the publishing setup and the marketing message. Then we guide the author through the correct next step by email with written recommendations and clear deliverables.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad" id="services">
+      <div class="container">
+        <div class="section-head center reveal">
+          <div class="kicker">Core services</div>
+          <h2 class="section-title">Everything an author needs from manuscript to market.</h2>
+          <p class="section-text">
+            Choose one service or request a complete support level. To receive project details and a private quote send your manuscript information through the contact form or email us directly.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card reveal delay-1">
+            <div class="service-number">01</div>
+            <h3>Book Editing</h3>
+            <p>Professional editing improves the reading experience and protects your credibility as an author.</p>
+            <ul class="service-list">
+              <li>Manuscript review</li>
+              <li>Line editing support</li>
+              <li>Proofreading direction</li>
+              <li>Clarity and flow improvement</li>
+            </ul>
+          </article>
+
+          <article class="service-card reveal delay-2">
+            <div class="service-number">02</div>
+            <h3>Book Cover Design</h3>
+            <p>Your cover must communicate genre value and professionalism before the reader opens the book.</p>
+            <ul class="service-list">
+              <li>Custom cover concept</li>
+              <li>Typography direction</li>
+              <li>Genre aligned style</li>
+              <li>eBook and print support when required</li>
+            </ul>
+          </article>
+
+          <article class="service-card reveal delay-3">
+            <div class="service-number">03</div>
+            <h3>eBook Formatting</h3>
+            <p>A clean digital file helps readers focus on the message instead of struggling with layout problems.</p>
+            <ul class="service-list">
+              <li>Kindle ready structure</li>
+              <li>Clickable table of contents</li>
+              <li>Chapter styling</li>
+              <li>Clean file delivery by email</li>
+            </ul>
+          </article>
+
+          <article class="service-card reveal delay-1">
+            <div class="service-number">04</div>
+            <h3>Publishing Support</h3>
+            <p>We help authors understand the publishing steps so the release feels organized and controlled.</p>
+            <ul class="service-list">
+              <li>Publishing checklist</li>
+              <li>Amazon KDP guidance</li>
+              <li>Book description direction</li>
+              <li>Category and keyword guidance</li>
+            </ul>
+          </article>
+
+          <article class="service-card reveal delay-2">
+            <div class="service-number">05</div>
+            <h3>Book Marketing</h3>
+            <p>Marketing gives your book a message a target reader and a path to visibility.</p>
+            <ul class="service-list">
+              <li>Audience positioning</li>
+              <li>Launch planning</li>
+              <li>Content direction</li>
+              <li>Long term visibility map</li>
+            </ul>
+          </article>
+
+          <article class="service-card reveal delay-3">
+            <div class="service-number">06</div>
+            <h3>Author Branding</h3>
+            <p>Your author identity should make readers and industry professionals take you seriously.</p>
+            <ul class="service-list">
+              <li>Author bio direction</li>
+              <li>Brand message</li>
+              <li>Professional positioning</li>
+              <li>Public profile guidance</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="details-wrap">
+          <article class="detail-card reveal">
+            <div class="detail-label">
+              <span>Deep service detail</span>
+              <h3>Editing</h3>
+            </div>
+            <div class="detail-body">
+              <p>
+                Editing is the foundation of a professional book. Readers notice weak structure awkward wording repeated phrases grammar problems inconsistent tone and unclear transitions. These issues reduce trust and can make readers abandon a book that had a strong idea.
+              </p>
+              <p>
+                Our editing support focuses on making the manuscript clearer stronger and more polished while protecting the author voice. We help you identify what is working what is weakening the book and what needs attention before design formatting and publishing.
+              </p>
+            </div>
+          </article>
+
+          <article class="detail-card reveal">
+            <div class="detail-label">
+              <span>Deep service detail</span>
+              <h3>Cover Design</h3>
+            </div>
+            <div class="detail-body">
+              <p>
+                A book cover is not decoration. It is the first marketing message the reader sees. The cover must work as a thumbnail on Amazon and still feel professional at full size. It must match the expectations of the genre while still giving the book its own identity.
+              </p>
+              <p>
+                We consider mood typography color contrast hierarchy and reader psychology. The final goal is a cover that makes the book look credible and gives potential readers a reason to stop scrolling.
+              </p>
+            </div>
+          </article>
+
+          <article class="detail-card reveal">
+            <div class="detail-label">
+              <span>Deep service detail</span>
+              <h3>Marketing</h3>
+            </div>
+            <div class="detail-body">
+              <p>
+                Book marketing is not random promotion. It is the process of helping the right reader understand why the book matters. Many authors announce a release once and then go silent. Others post often but without a focused message.
+              </p>
+              <p>
+                We help authors build a written plan that connects the book to its audience. This can include positioning review strategy author messaging content ideas launch structure and post launch actions.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="dark-section section-pad">
+      <div class="container">
+        <div class="section-head center reveal">
+          <div class="kicker">Process</div>
+          <h2 class="section-title light">A documented workflow from the first message to final delivery.</h2>
+          <p class="section-text light">
+            The process is simple. You send your book details. We respond in writing. You approve the direction. The work continues through one clear email trail.
+          </p>
+        </div>
+
+        <div class="process-line">
+          <article class="process-card reveal delay-1">
+            <b>1</b>
+            <h3>Send your details</h3>
+            <p>Share your name book title genre word count current stage and the service you need.</p>
+          </article>
+
+          <article class="process-card reveal delay-2">
+            <b>2</b>
+            <h3>Receive written direction</h3>
+            <p>We review the information and reply with a clear recommendation for your project.</p>
+          </article>
+
+          <article class="process-card reveal delay-3">
+            <b>3</b>
+            <h3>Approve by email</h3>
+            <p>The project scope timeline and expectations are confirmed in writing before work begins.</p>
+          </article>
+
+          <article class="process-card reveal delay-4">
+            <b>4</b>
+            <h3>Review each stage</h3>
+            <p>Files revisions and decisions are shared by email so everything remains traceable.</p>
+          </article>
+
+          <article class="process-card reveal delay-4">
+            <b>5</b>
+            <h3>Receive final delivery</h3>
+            <p>You receive the approved files and written next steps for publishing and promotion.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad" id="support">
+      <div class="container">
+        <div class="section-head center reveal">
+          <div class="kicker">Support levels</div>
+          <h2 class="section-title">Choose the level of publishing support your book needs.</h2>
+          <p class="section-text">
+            Every book is different. That is why project details and private quotes are shared only after you message us with your manuscript information.
+          </p>
+        </div>
+
+        <div class="levels-grid">
+          <article class="level-card reveal delay-1">
+            <span class="level-tag">Foundation</span>
+            <h3>Starter Support</h3>
+            <p>For authors who need guided foundational help before publishing.</p>
+            <ul class="level-features">
+              <li>Manuscript review direction</li>
+              <li>Professional eBook formatting support</li>
+              <li>Publishing checklist</li>
+              <li>Basic marketing framework</li>
+              <li>Email documented process</li>
+            </ul>
+            <a class="btn btn-dark" href="#contact">Message For Details</a>
+          </article>
+
+          <article class="level-card featured reveal delay-2">
+            <span class="level-tag">Most complete</span>
+            <h3>Professional Publishing Support</h3>
+            <p>For authors who want editing design formatting and publishing support coordinated together.</p>
+            <ul class="level-features">
+              <li>Comprehensive manuscript improvement</li>
+              <li>Custom cover design direction</li>
+              <li>eBook formatting</li>
+              <li>Amazon KDP publishing guidance</li>
+              <li>Written launch plan</li>
+              <li>Project communication by email</li>
+            </ul>
+            <a class="btn btn-primary" href="#contact">Request Private Quote</a>
+          </article>
+
+          <article class="level-card reveal delay-3">
+            <span class="level-tag">Full partnership</span>
+            <h3>Complete Author Support</h3>
+            <p>For authors who want publishing support marketing strategy and author branding together.</p>
+            <ul class="level-features">
+              <li>Everything in professional support</li>
+              <li>Author branding guidance</li>
+              <li>Extended marketing strategy</li>
+              <li>Launch campaign planning</li>
+              <li>Post launch promotional direction</li>
+            </ul>
+            <a class="btn btn-dark" href="#contact">Start By Email</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad-sm">
+      <div class="container">
+        <div class="email-standard reveal">
+          <div>
+            <h2>Email is the official project office.</h2>
+            <p>
+              Odunola Book Marketing uses email to protect the quality of the work. Every request every file every revision every approval and every delivery is stored in writing.
+            </p>
+          </div>
+
+          <div class="email-points">
+            <div class="email-point">
+              <strong>Searchable record</strong>
+              <span>You can return to any instruction at any time.</span>
+            </div>
+            <div class="email-point">
+              <strong>Clear accountability</strong>
+              <span>Both sides know what was agreed and delivered.</span>
+            </div>
+            <div class="email-point">
+              <strong>Calm review process</strong>
+              <span>You can read feedback carefully before replying.</span>
+            </div>
+            <div class="email-point">
+              <strong>Professional delivery</strong>
+              <span>Files and final documents stay organized in your inbox.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="featured-authors section-pad" id="featured">
+      <div class="container">
+        <div class="section-head center reveal">
+          <div class="kicker">Featured authors</div>
+          <h2 class="section-title">A showcase for real completed author projects.</h2>
+          <p class="section-text">
+            This section is prepared for client books only after the author gives written permission. No fake testimonials or fake author results are displayed.
+          </p>
+        </div>
+
+        <div id="featuredGrid" class="authors-grid"></div>
+
+        <div id="featuredEmpty" class="empty-featured reveal">
+          <h3>Featured Author Showcase Is Being Prepared</h3>
+          <p>
+            Odunola Book Marketing is building this showcase with real authors and real books. When an author project is completed and permission is granted this area will display the author photo the book cover the project note the testimonial and a link to the live Amazon page.
+          </p>
+          <a class="btn btn-dark" href="#contact">Become A Featured Author</a>
+
+          <div class="proof-badges">
+            <span>Real clients only</span>
+            <span>Written permission required</span>
+            <span>Amazon links supported</span>
+            <span>No fake testimonials</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad-sm">
+      <div class="container">
+        <div class="section-head center reveal">
+          <div class="kicker">Before you start</div>
+          <h2 class="section-title">Questions serious authors often ask.</h2>
+        </div>
+
+        <div class="faq-grid">
+          <div class="faq-card reveal delay-1">
+            <details>
+              <summary>How do I begin a project?</summary>
+              <p>Send your name book title genre word count current manuscript stage and the service you need. You can use the form on this website or email olamijuodunola@gmail.com directly.</p>
+            </details>
+          </div>
+
+          <div class="faq-card reveal delay-2">
+            <details>
+              <summary>Can I request one service only?</summary>
+              <p>Yes. You can request editing only cover design only eBook formatting only book marketing only or a complete support level.</p>
+            </details>
+          </div>
+
+          <div class="faq-card reveal delay-3">
+            <details>
+              <summary>Are project details public?</summary>
+              <p>No. Project details are handled privately by email. A book is shown in the featured author section only after the author gives written permission.</p>
+            </details>
+          </div>
+
+          <div class="faq-card reveal delay-4">
+            <details>
+              <summary>Do authors keep their rights?</summary>
+              <p>Yes. Your book remains yours. Odunola Book Marketing helps you prepare publish and market your work without taking ownership of your manuscript.</p>
+            </details>
+          </div>
+
+          <div class="faq-card reveal delay-1">
+            <details>
+              <summary>How do I receive service details?</summary>
+              <p>Message us with your manuscript information. We will review the details and respond with the right direction for your book.</p>
+            </details>
+          </div>
+
+          <div class="faq-card reveal delay-2">
+            <details>
+              <summary>Can my book be featured later?</summary>
+              <p>Yes. After your project is completed you can request consideration for the featured author section. We only publish this with written permission.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section section-pad" id="contact">
+      <div class="container">
+        <div class="section-head center reveal">
+          <div class="kicker">Contact</div>
+          <h2 class="section-title light">Start your author project by email.</h2>
+          <p class="section-text light">
+            Use the form below or email directly. Your message will go to the official Odunola Book Marketing inbox.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <aside class="contact-card reveal delay-1">
+            <h3>Official inbox</h3>
+            <p>
+              All author inquiries project details manuscript questions and private quote requests should be sent here.
+            </p>
+
+            <div class="contact-line">
+              <strong>Email</strong>
+              <a href="mailto:olamijuodunola@gmail.com">olamijuodunola@gmail.com</a>
+            </div>
+
+            <div class="contact-line">
+              <strong>Website</strong>
+              <a href="https://odunolabookmarketing.com" target="_blank" rel="noopener">odunolabookmarketing.com</a>
+            </div>
+
+            <button class="btn btn-primary" type="button" data-copy-email>Copy Email Address</button>
+
+            <div class="mini-founder">
+              <div class="expert-avatar">
+                <img src="odunolabookingmarketing.jpeg" alt="Olamiju Odunola founder photo" onerror="this.onerror=null; this.style.display='none'; this.parentElement.classList.add('image-missing');" />
+              </div>
+              <div>
+                <strong>Olamiju Odunola</strong>
+                <span>Founder CEO and publishing expert</span>
+              </div>
+            </div>
+          </aside>
+
+          <form class="contact-form reveal delay-2" id="contactForm" action="https://formspree.io/f/xkjwbwdb" method="POST">
+            <input type="hidden" name="_subject" value="New author project request from Odunola Book Marketing website" />
+            <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
+
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="name">Full Name</label>
+                <input id="name" name="name" type="text" placeholder="Your full name" required />
+              </div>
+
+              <div class="form-field">
+                <label for="email">Email Address</label>
+                <input id="email" name="email" type="email" placeholder="yourname@gmail.com" required />
+              </div>
+
+              <div class="form-field">
+                <label for="bookTitle">Book Title</label>
+                <input id="bookTitle" name="book_title" type="text" placeholder="Book title or working title" />
+              </div>
+
+              <div class="form-field">
+                <label for="genre">Genre</label>
+                <input id="genre" name="genre" type="text" placeholder="Fiction memoir business faith self help" />
+              </div>
+
+              <div class="form-field">
+                <label for="wordCount">Word Count</label>
+                <input id="wordCount" name="word_count" type="text" placeholder="Example 45000 words" />
+              </div>
+
+              <div class="form-field">
+                <label for="service">Service Needed</label>
+                <select id="service" name="service_needed" required>
+                  <option value="">Choose one</option>
+                  <option>Book Editing</option>
+                  <option>Book Cover Design</option>
+                  <option>eBook Formatting</option>
+                  <option>Publishing Support</option>
+                  <option>Amazon KDP Assistance</option>
+                  <option>Book Marketing</option>
+                  <option>Author Branding</option>
+                  <option>Book Launch Campaign</option>
+                  <option>Starter Support</option>
+                  <option>Professional Publishing Support</option>
+                  <option>Complete Author Support</option>
+                  <option>I am not sure yet</option>
+                </select>
+              </div>
+
+              <div class="form-field full">
+                <label for="stage">Current Stage</label>
+                <select id="stage" name="current_stage">
+                  <option value="">Choose the current stage of your book</option>
+                  <option>Idea stage</option>
+                  <option>First draft</option>
+                  <option>Completed manuscript</option>
+                  <option>Already edited</option>
+                  <option>Already designed</option>
+                  <option>Already published</option>
+                  <option>Preparing for launch</option>
+                </select>
+              </div>
+
+              <div class="form-field full">
+                <label for="message">Project Message</label>
+                <textarea id="message" name="message" placeholder="Tell us about your book your goals the help you need and any timeline you have in mind." required></textarea>
+              </div>
+            </div>
+
+            <p class="form-note">
+              If you have a manuscript file you can mention it here and send the file or a Google Drive link after we reply by email.
+            </p>
+
+            <button class="btn btn-dark" type="submit" id="submitButton">Send Project Message</button>
+
+            <div class="form-status" id="formStatus" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Odunola Book Marketing</h3>
+          <p>
+            Professional book editing cover design eBook formatting publishing support and marketing for authors who want a documented path from manuscript to market.
+          </p>
+        </div>
+
+        <div>
+          <h4>Navigation</h4>
+          <ul class="footer-list">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#support">Support Levels</a></li>
+            <li><a href="#featured">Featured Authors</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Services</h4>
+          <ul class="footer-list">
+            <li>Book Editing</li>
+            <li>Book Cover Design</li>
+            <li>eBook Formatting</li>
+            <li>Book Marketing</li>
+            <li>Publishing Support</li>
+            <li>Author Branding</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Official Email</h4>
+          <p><a href="mailto:olamijuodunola@gmail.com">olamijuodunola@gmail.com</a></p>
+          <p>All project communication is handled by email for documentation and accountability.</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> Odunola Book Marketing. All rights reserved.</span>
+        <span>Website: odunolabookmarketing.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+
+  <script>
+    const AUTHOR_EMAIL = "olamijuodunola@gmail.com";
+
+    /*
+      FEATURED AUTHORS SETUP
+
+      You said you do not have authors yet.
+      So the website will NOT show fake testimonials.
+
+      When you have real authors replace the empty array below with real details.
+
+      Example:
+
+      const featuredAuthors = [
+        {
+          name: "Real Author Name",
+          bookTitle: "Real Book Title",
+          genre: "Memoir",
+          work: "Editing Cover Design eBook Formatting",
+          authorImage: "authors/author-photo.jpg",
+          bookImage: "books/book-cover.jpg",
+          amazonUrl: "https://www.amazon.com/dp/REALASIN",
+          email: "author@gmail.com",
+          testimonial: "Paste only a real testimonial the author gave you permission to use."
+        }
+      ];
+    */
+
+    const featuredAuthors = [];
+
+    const preloader = document.getElementById("preloader");
+    const siteHeader = document.getElementById("siteHeader");
+    const scrollProgress = document.getElementById("scrollProgress");
+    const menuToggle = document.getElementById("menuToggle");
+    const mainNav = document.getElementById("mainNav");
+    const backTop = document.getElementById("backTop");
+    const year = document.getElementById("year");
+    const contactForm = document.getElementById("contactForm");
+    const formStatus = document.getElementById("formStatus");
+    const submitButton = document.getElementById("submitButton");
+
+    window.addEventListener("load", () => {
+      setTimeout(() => {
+        preloader.classList.add("loaded");
+      }, 550);
+    });
+
+    year.textContent = new Date().getFullYear();
+
+    function updateScrollEffects() {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+
+      scrollProgress.style.width = progress + "%";
+
+      if (scrollTop > 20) {
+        siteHeader.classList.add("scrolled");
+      } else {
+        siteHeader.classList.remove("scrolled");
+      }
+
+      if (scrollTop > 700) {
+        backTop.classList.add("show");
+      } else {
+        backTop.classList.remove("show");
+      }
+    }
+
+    window.addEventListener("scroll", updateScrollEffects, { passive: true });
+    updateScrollEffects();
+
+    menuToggle.addEventListener("click", () => {
+      document.body.classList.toggle("menu-open");
+      const isOpen = document.body.classList.contains("menu-open");
+      menuToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    });
+
+    mainNav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        document.body.classList.remove("menu-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    backTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    const revealElements = document.querySelectorAll(".reveal");
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("active");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+
+    revealElements.forEach((element) => revealObserver.observe(element));
+
+    const sections = document.querySelectorAll("section[id]");
+    const navLinks = document.querySelectorAll(".main-nav a");
+
+    const activeObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute("id");
+          navLinks.forEach((link) => {
+            link.classList.toggle("active", link.getAttribute("href") === "#" + id);
+          });
+        }
+      });
+    }, {
+      rootMargin: "-45% 0px -45% 0px",
+      threshold: 0
+    });
+
+    sections.forEach((section) => activeObserver.observe(section));
+
+    document.querySelectorAll("[data-copy-email]").forEach((button) => {
+      button.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(AUTHOR_EMAIL);
+          const oldText = button.textContent;
+          button.textContent = "Email Copied";
+          setTimeout(() => button.textContent = oldText, 1800);
+        } catch (error) {
+          window.location.href = "mailto:" + AUTHOR_EMAIL;
+        }
+      });
+    });
+
+    function escapeHTML(value) {
+      return String(value || "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function renderFeaturedAuthors() {
+      const grid = document.getElementById("featuredGrid");
+      const empty = document.getElementById("featuredEmpty");
+
+      if (!grid || !empty) return;
+
+      if (!featuredAuthors.length) {
+        grid.style.display = "none";
+        empty.style.display = "block";
+        return;
+      }
+
+      grid.style.display = "grid";
+      empty.style.display = "none";
+
+      grid.innerHTML = featuredAuthors.map((author) => {
+        const amazonUrl = escapeHTML(author.amazonUrl || "#");
+        const authorImage = escapeHTML(author.authorImage || "");
+        const bookImage = escapeHTML(author.bookImage || "");
+        const name = escapeHTML(author.name || "Author Name");
+        const bookTitle = escapeHTML(author.bookTitle || "Book Title");
+        const genre = escapeHTML(author.genre || "Genre");
+        const work = escapeHTML(author.work || "Project service");
+        const testimonial = escapeHTML(author.testimonial || "");
+        const email = escapeHTML(author.email || "");
+
+        return `
+          <article class="author-card reveal active">
+            <div class="author-top">
+              <a class="author-photo-link" href="${amazonUrl}" target="_blank" rel="noopener" aria-label="View ${name} on Amazon">
+                <img class="author-photo" src="${authorImage}" alt="${name}" />
+              </a>
+              <div>
+                <h3>${name}</h3>
+                <small>${genre}</small>
+              </div>
+            </div>
+
+            <a class="book-link" href="${amazonUrl}" target="_blank" rel="noopener" aria-label="View ${bookTitle} on Amazon">
+              <img class="book-image" src="${bookImage}" alt="${bookTitle}" />
+            </a>
+
+            <h3>${bookTitle}</h3>
+            <p><strong>Work completed:</strong> ${work}</p>
+
+            ${testimonial ? `<div class="testimonial">“${testimonial}”</div>` : ""}
+
+            ${email ? `<p><strong>Author email:</strong> <a href="mailto:${email}">${email}</a></p>` : ""}
+
+            <a class="amazon-chip" href="${amazonUrl}" target="_blank" rel="noopener">
+              <span class="amazon-logo">amazon</span>
+              <span>View on Amazon</span>
+            </a>
+          </article>
+        `;
+      }).join("");
+    }
+
+    renderFeaturedAuthors();
+
+    if (contactForm) {
+      contactForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        formStatus.className = "form-status";
+        formStatus.style.display = "none";
+        submitButton.disabled = true;
+        submitButton.textContent = "Sending Message...";
+
+        const formData = new FormData(contactForm);
+
+        try {
+          const response = await fetch(contactForm.action, {
+            method: "POST",
+            body: formData,
+            headers: {
+              "Accept": "application/json"
+            }
+          });
+
+          if (response.ok) {
+            contactForm.reset();
+            formStatus.className = "form-status success";
+            formStatus.textContent = "Your message has been sent successfully. Please check your inbox for the reply from Odunola Book Marketing.";
+            formStatus.style.display = "block";
+          } else {
+            formStatus.className = "form-status error";
+            formStatus.textContent = "The form could not send right now. Please email olamijuodunola@gmail.com directly.";
+            formStatus.style.display = "block";
+          }
+        } catch (error) {
+          formStatus.className = "form-status error";
+          formStatus.textContent = "Network error. Please email olamijuodunola@gmail.com directly.";
+          formStatus.style.display = "block";
+        } finally {
+          submitButton.disabled = false;
+          submitButton.textContent = "Send Project Message";
+        }
+      });
+    }
+
+    document.querySelectorAll(".service-card, .standard-card, .level-card").forEach((card) => {
+      card.addEventListener("mousemove", (event) => {
+        const rect = card.getBoundingClientRect();
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+        const midX = rect.width / 2;
+        const midY = rect.height / 2;
+        const rotateX = ((y - midY) / midY) * -2.5;
+        const rotateY = ((x - midX) / midX) * 2.5;
+
+        card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
+      });
+
+      card.addEventListener("mouseleave", () => {
+        card.style.transform = "";
+      });
+    });
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Odunola Book Marketing",
+    "url": "https://odunolabookmarketing.com",
+    "email": "olamijuodunola@gmail.com",
+    "founder": {
+      "@type": "Person",
+      "name": "Olamiju Odunola"
+    },
+    "description": "Professional book editing cover design eBook formatting publishing support and marketing services for authors.",
+    "areaServed": "Worldwide",
+    "serviceType": [
+      "Book Editing",
+      "Book Cover Design",
+      "eBook Formatting",
+      "Book Marketing",
+      "Publishing Support",
+      "Author Branding"
+    ]
+  }
+  </script>
+</body>
+</html>
